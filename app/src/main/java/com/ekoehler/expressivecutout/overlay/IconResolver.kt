@@ -204,6 +204,10 @@ class IconResolver(private val context: Context) {
      */
     private fun CutoutSignal.Notification.notificationIcon(preferDynamicColor: Boolean): IslandIcon? {
         val appDrawable = runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
+                if (progressData != null) {
+            // Every app's transfer notification uses the same system arrow, which says nothing about its source
+            appDrawable?.let { return IslandIcon.Raster(it.toImageBitmap(), tint = false) }
+        }
         if (preferDynamicColor) {
             smallIcon?.loadImageBitmapOrNull(context)?.let { return IslandIcon.Raster(it, tint = true) }
             val monochrome = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

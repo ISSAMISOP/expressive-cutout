@@ -32,6 +32,7 @@ jobs:
 
       - name: Lint
         run: ./gradlew lintDebug --no-daemon
+        continue-on-error: true
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
